@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FUNATO Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+  <div class="dash-layout">
+    <aside class="sidebar" role="navigation" aria-label="Admin sidebar">
+      <div class="sidebar-header">
+        <a href="#" class="sidebar-logo">
+          <div class="sidebar-emblem">FU</div>
+          <div class="sidebar-brand">
+            <div class="name">FUNATO</div>
+            <div class="role">Admin Portal</div>
+          </div>
+        </a>
+      </div>
+      <div class="sidebar-profile admin-profile">
+        <div class="profile-avatar" id="adminSidebarAvatar">AD</div>
+        <div class="pname" id="adminSidebarName">Admin</div>
+        <div class="pemail" id="adminSidebarEmail">admin@funato.edu</div>
+        <div class="pmatric">Full control over students, courses and grades.</div>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Control Center</div>
+        <a href="#" data-page="overview" class="active"><span class="nav-icon">📊</span> Overview</a>
+        <a href="#" data-page="students"><span class="nav-icon">🎓</span> Students</a>
+        <a href="#" data-page="courses"><span class="nav-icon">📚</span> Courses</a>
+        <a href="#" data-page="lecturers"><span class="nav-icon">👩‍🏫</span> Lecturers</a>
+        <a href="#" data-page="grades"><span class="nav-icon">📝</span> Grades</a>
+      </nav>
+      <div class="sidebar-footer">
+        <button class="btn-logout" id="adminLogoutBtn" aria-label="Logout"><span>🚪</span> Logout</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" aria-hidden="true"></div>
+    <main class="dash-main">
+      <header class="dash-topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" aria-label="Open sidebar">☰</button>
+          <div class="topbar-title">
+            <h2 id="pageTitle">Overview</h2>
+            <p id="pageSubtitle">Admin management dashboard</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="dark-toggle-btn" aria-label="Toggle dark mode">🌙</button>
+          <div class="topbar-user" tabindex="0">
+            <div class="topbar-avatar" id="adminTopbarAvatar">AD</div>
+            <span class="topbar-name" id="adminTopbarName">Admin</span>
+          </div>
+        </div>
+      </header>
+      <div class="dash-content">
+        <div id="page-overview" class="dash-page">
+          <div class="welcome-banner">
+            <div class="welcome-text">
+              <h2>Admin Dashboard</h2>
+              <p>Manage students, courses, lecturers, admissions, and grade entry from one place.</p>
+            </div>
+            <div class="welcome-badge">
+              <div class="semester">Active Session</div>
+              <div class="session" id="adminSession">2025/2026</div>
+            </div>
+          </div>
+          <div class="cards-grid">
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:rgba(45,122,79,.12)">🎓</div>
+              <div class="card-val" id="overviewStudents">0</div>
+              <div class="card-lbl">Total Students</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:rgba(49,130,206,.12)">📚</div>
+              <div class="card-val" id="overviewCourses">0</div>
+              <div class="card-lbl">Total Courses</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:rgba(200,168,75,.12)">👩‍🏫</div>
+              <div class="card-val" id="overviewLecturers">0</div>
+              <div class="card-lbl">Total Lecturers</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-card-icon" style="background:rgba(237,137,54,.12)">📝</div>
+              <div class="card-val" id="overviewGrades">0</div>
+              <div class="card-lbl">Grades Recorded</div>
+            </div>
+          </div>K
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Admissions at a glance</h3>
+            </div>
+            <div class="panel-body admin-overview-grid">
+              <div class="admin-status-card">
+                <h4 id="admittedCount">0</h4>
+                <p>Admitted Students</p>
+              </div>
+              <div class="admin-status-card">
+                <h4 id="pendingCount">0</h4>
+                <p>Pending Admissions</p>
+              </div>
+              <div class="admin-status-card">
+                <h4 id="activeCount">0</h4>
+                <p>Active Students</p>
+              </div>
+              <div class="admin-status-card">
+                <h4 id="averageGPA">0.00</h4>
+                <p>Average GPA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="page-students" class="dash-page" style="display:none">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Students</h3>
+              <span class="badge">Manage Admissions</span>
+            </div>
+            <div class="panel-body admin-panel-form-row">
+              <div class="panel-half">
+                <div class="panel-subheader">
+                  <h4>Existing Students</h4>
+                  <input type="search" id="studentSearch" placeholder="Search student name or matric" />
+                </div>
+                <div class="students-table-wrap">
+                  <table class="students-table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Matric</th>
+                        <th>Department</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel-half">
+                <div class="panel-subheader"><h4>Add New Student</h4></div>
+                <form id="addStudentForm" class="admin-form-grid">
+                  <div class="form-group">
+                    <label for="studentFirstName">First name</label>
+                    <input id="studentFirstName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="studentLastName">Last name</label>
+                    <input id="studentLastName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="studentEmail">Email</label>
+                    <input id="studentEmail" type="email" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="studentPhone">Phone</label>
+                    <input id="studentPhone" type="tel" />
+                  </div>
+                  <div class="form-group">
+                    <label for="studentDept">Department</label>
+                    <input id="studentDept" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="studentLevel">Level</label>
+                    <select id="studentLevel">
+                      <option>100 Level</option>
+                      <option>200 Level</option>
+                      <option>300 Level</option>
+                      <option>400 Level</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="studentSession">Session</label>
+                    <input id="studentSession" value="2025/2026" required />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="studentStatus">Admission status</label>
+                    <select id="studentStatus">
+                      <option>Pending</option>
+                      <option selected>Admitted</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn-submit">Add student</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="page-courses" class="dash-page" style="display:none">
+          <div class="panel">
+            <div class="panel-header">
+              <h3>Courses</h3>
+            </div>
+            <div class="panel-body admin-panel-form-row">
+              <div class="panel-half">
+                <div class="panel-subheader"><h4>Course Catalog</h4></div>
+                <div class="students-table-wrap">
+                  <table class="students-table">
+                    <thead>
+                      <tr>
+                        <th>Code</th>
+                        <th>Title</th>
+                        <th>Units</th>
+                        <th>Lecturer</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="courseTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel-half">
+                <div class="panel-subheader"><h4>Add New Course</h4></div>
+                <form id="addCourseForm" class="admin-form-grid">
+                  <div class="form-group">
+                    <label for="courseCode">Course code</label>
+                    <input id="courseCode" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="courseTitle">Course title</label>
+                    <input id="courseTitle" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="courseUnits">Units</label>
+                    <input id="courseUnits" type="number" min="1" value="3" required />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="courseLecturer">Lecturer</label>
+                    <select id="courseLecturer"></select>
+                  </div>
+                  <button type="submit" class="btn-submit">Add course</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="page-lecturers" class="dash-page" style="display:none">
+          <div class="panel">
+            <div class="panel-header"><h3>Lecturers</h3></div>
+            <div class="panel-body admin-panel-form-row">
+              <div class="panel-half">
+                <div class="panel-subheader"><h4>Lecturer List</h4></div>
+                <div class="students-table-wrap">
+                  <table class="students-table">
+                    <thead>
+                      <tr><th>Name</th><th>Department</th><th>Email</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="lecturerTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel-half">
+                <div class="panel-subheader"><h4>Add Lecturer</h4></div>
+                <form id="addLecturerForm" class="admin-form-grid">
+                  <div class="form-group">
+                    <label for="lecturerName">Full name</label>
+                    <input id="lecturerName" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="lecturerDept">Department</label>
+                    <input id="lecturerDept" required />
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="lecturerEmail">Email</label>
+                    <input id="lecturerEmail" type="email" required />
+                  </div>
+                  <button type="submit" class="btn-submit">Add lecturer</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="page-grades" class="dash-page" style="display:none">
+          <div class="panel">
+            <div class="panel-header"><h3>Grades</h3></div>
+            <div class="panel-body admin-panel-form-row">
+              <div class="panel-half">
+                <div class="panel-subheader"><h4>Grade Book</h4></div>
+                <div class="students-table-wrap">
+                  <table class="students-table">
+                    <thead>
+                      <tr><th>Student</th><th>Course</th><th>Score</th><th>Grade</th><th>Points</th><th>Action</th></tr>
+                    </thead>
+                    <tbody id="gradeTableBody"></tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="panel-half">
+                <div class="panel-subheader"><h4>Record a Grade</h4></div>
+                <form id="addGradeForm" class="admin-form-grid">
+                  <div class="form-group full-width">
+                    <label for="gradeStudent">Student</label>
+                    <select id="gradeStudent"></select>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="gradeCourse">Course</label>
+                    <select id="gradeCourse"></select>
+                  </div>
+                  <div class="form-group">
+                    <label for="gradeScore">Score</label>
+                    <input id="gradeScore" type="number" min="0" max="100" value="75" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Grade</label>
+                    <div class="grade-preview" id="gradePreview">B</div>
+                  </div>
+                  <button type="submit" class="btn-submit">Save grade</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard – FUNATO Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+
+<body>
+
+    <div class="dash-layout">
+
+        <!-- ====== SIDEBAR ====== -->
+        <aside class="sidebar" role="navigation" aria-label="Student sidebar">
+
+            <!-- Brand -->
+            <div class="sidebar-header">
+                <a href="index.html" class="sidebar-logo">
+                    <div class="sidebar-emblem">FU</div>
+                    <div class="sidebar-brand">
+                        <div class="name">FUNATO</div>
+                        <div class="role">Student Portal</div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Profile mini -->
+            <div class="sidebar-profile">
+                <div class="profile-avatar" id="sidebarAvatar">AB</div>
+                <div class="pname" id="sidebarName">Loading…</div>
+                <div class="pemail" id="sidebarEmail">—</div>
+                <div class="pmatric" id="sidebarMatric">—</div>
+            </div>
+
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <div class="nav-section-label">Main</div>
+                <a href="#" data-page="overview" class="active">
+                    <span class="nav-icon">📊</span> Overview
+                </a>
+                <a href="#" data-page="profile">
+                    <span class="nav-icon">👤</span> My Profile
+                </a>
+                <a href="#" data-page="courses">
+                    <span class="nav-icon">📚</span> My Courses
+                </a>
+                <a href="#" data-page="results">
+                    <span class="nav-icon">🏆</span> Results
+                </a>
+                <div class="nav-section-label" style="margin-top:12px">Finance</div>
+                <a href="#" data-page="fees">
+                    <span class="nav-icon">💳</span> Fee Payment
+                </a>
+                <div class="nav-section-label" style="margin-top:12px">Resources</div>
+                <a href="#" data-page="documents">
+                    <span class="nav-icon">📄</span> Documents
+                </a>
+                <a href="index.html">
+                    <span class="nav-icon">🏫</span> FUNATO Website
+                </a>
+            </nav>
+
+            <!-- Logout -->
+            <div class="sidebar-footer">
+                <button class="btn-logout" aria-label="Logout">
+                    <span>🚪</span> Logout
+                </button>
+            </div>
+
+        </aside>
+
+        <!-- Overlay for mobile -->
+        <div class="sidebar-overlay" aria-hidden="true"></div>
+
+        <!-- ====== MAIN ====== -->
+        <main class="dash-main">
+
+            <!-- Topbar -->
+            <header class="dash-topbar">
+                <div class="topbar-left">
+                    <button class="menu-toggle" aria-label="Open sidebar">☰</button>
+                    <div class="topbar-title">
+                        <h2 id="pageTitle">Dashboard Overview</h2>
+                        <p id="pageSubtitle">Your academic summary</p>
+                    </div>
+                </div>
+                <div class="topbar-right">
+                    <button class="dark-toggle-btn" aria-label="Toggle dark mode">🌙</button>
+                    <div class="topbar-user" tabindex="0">
+                        <div class="topbar-avatar" id="topbarAvt">
+                            <span id="topbarAvtInit">AB</span>
+                        </div>
+                        <span class="topbar-name" id="topbarName">Student</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Page content -->
+            <div class="dash-content">
+
+                <!-- ===== PAGE: OVERVIEW ===== -->
+                <div id="page-overview" class="dash-page">
+
+                    <!-- Welcome banner -->
+                    <div class="welcome-banner">
+                        <div class="welcome-text">
+                            <h2>Welcome back, <span id="welcomeName">Student</span>! 👋</h2>
+                            <p>Here's a summary of your academic progress this semester.</p>
+                        </div>
+                        <div class="welcome-badge">
+                            <div class="semester">Current Session</div>
+                            <div class="session">2024/2025</div>
+                        </div>
+                    </div>
+
+                    <!-- Quick stats -->
+                    <div class="cards-grid">
+                        <div class="stat-card" style="animation-delay:.0s">
+                            <div class="stat-card-icon" style="background:rgba(45,122,79,.12)">📚</div>
+                            <div class="card-val">8</div>
+                            <div class="card-lbl">Registered Courses</div>
+                        </div>
+                        <div class="stat-card" style="animation-delay:.1s">
+                            <div class="stat-card-icon" style="background:rgba(200,168,75,.12)">⭐</div>
+                            <div class="card-val">3.8</div>
+                            <div class="card-lbl">Current GPA</div>
+                        </div>
+                        <div class="stat-card" style="animation-delay:.2s">
+                            <div class="stat-card-icon" style="background:rgba(49,130,206,.12)">✅</div>
+                            <div class="card-val">94%</div>
+                            <div class="card-lbl">Attendance Rate</div>
+                        </div>
+                        <div class="stat-card" style="animation-delay:.3s">
+                            <div class="stat-card-icon" style="background:rgba(237,137,54,.12)">💳</div>
+                            <div class="card-val">Paid</div>
+                            <div class="card-lbl">School Fees Status</div>
+                        </div>
+                    </div>
+
+                    <!-- Panels row -->
+                    <div class="panels-row">
+
+                        <!-- Student info -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Student Information</h3>
+                                <span class="badge">Active</span>
+                            </div>
+                            <div class="panel-body">
+                                <table class="info-table">
+                                    <tr>
+                                        <td class="label">Full Name</td>
+                                        <td class="value" id="profileFullName">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Email</td>
+                                        <td class="value" id="profileEmail">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Department</td>
+                                        <td class="value" id="profileDept">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Matric No.</td>
+                                        <td class="value" id="profileMatric">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Level</td>
+                                        <td class="value" id="profileLevel">100 Level</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Session</td>
+                                        <td class="value" id="profileSession">2024/2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Phone</td>
+                                        <td class="value" id="profilePhone">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Joined</td>
+                                        <td class="value" id="profileJoinDate">—</td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Status panel -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Academic Status</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div class="status-items">
+                                    <div class="status-item">
+                                        <span class="status-label">Admission Status</span>
+                                        <span class="status-badge badge-green">Admitted</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="status-label">Registration Status</span>
+                                        <span class="status-badge badge-green">Registered</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="status-label">Course Registration</span>
+                                        <span class="status-badge badge-blue">In Progress</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="status-label">School Fees</span>
+                                        <span class="status-badge badge-green">Cleared</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="status-label">Hostel Allocation</span>
+                                        <span class="status-badge badge-gold">Pending</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <span class="status-label">Student ID Card</span>
+                                        <span class="status-badge badge-blue">Processing</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Recent activity -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Recent Activity</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-dot"></div>
+                                    <div class="activity-body">
+                                        <p>Course registration completed for 2024/2025 first semester</p>
+                                        <small>2 days ago</small>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-dot" style="background:#3182ce"></div>
+                                    <div class="activity-body">
+                                        <p>School fees payment confirmed — Reference: FUN/2025/01234</p>
+                                        <small>5 days ago</small>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-dot" style="background:#c8a84b"></div>
+                                    <div class="activity-body">
+                                        <p>Admission acceptance letter downloaded</p>
+                                        <small>1 week ago</small>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-dot" style="background:#805ad5"></div>
+                                    <div class="activity-body">
+                                        <p>Student profile created and verified</p>
+                                        <small>2 weeks ago</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div><!-- /page-overview -->
+
+                <!-- ===== PAGE: PROFILE ===== -->
+                <div id="page-profile" class="dash-page" style="display:none">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>My Full Profile</h3>
+                        </div>
+                        <div class="panel-body" style="display:flex;gap:32px;flex-wrap:wrap;align-items:flex-start">
+                            <!-- Avatar -->
+                            <div style="text-align:center;flex-shrink:0">
+                                <div class="profile-avatar"
+                                    style="width:100px;height:100px;font-size:2.2rem;margin:0 auto 12px" id="bigAvatar">
+                                    AB</div>
+                                <p style="font-size:.8rem;color:var(--gray-500)">Student ID Photo</p>
+                                <p style="font-size:.75rem;color:var(--gray-500);margin-top:4px">(placeholder)</p>
+                            </div>
+                            <!-- Table -->
+                            <div style="flex:1;min-width:260px">
+                                <table class="info-table" style="width:100%">
+                                    <tr>
+                                        <td class="label">Full Name</td>
+                                        <td class="value" id="pFullName">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Email</td>
+                                        <td class="value" id="pEmail">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Phone</td>
+                                        <td class="value" id="pPhone">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Department</td>
+                                        <td class="value" id="pDept">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Matric No.</td>
+                                        <td class="value" id="pMatric">—</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Level</td>
+                                        <td class="value">100 Level</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Session</td>
+                                        <td class="value">2024/2025</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="label">Status</td>
+                                        <td class="value"><span class="status-badge badge-green">Active</span></td>
+                                    </tr>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /page-profile -->
+
+                <!-- ===== PAGE: COURSES ===== -->
+                <div id="page-courses" class="dash-page" style="display:none">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Registered Courses — 2024/2025 First Semester</h3><span class="badge">8 Courses</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="students-table-wrap">
+                                <table class="students-table">
+                                    <thead>
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Course Code</th>
+                                            <th>Course Title</th>
+                                            <th>Units</th>
+                                            <th>Lecturer</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>1</td>
+                                            <td><code>AGR 101</code></td>
+                                            <td>Introduction to Agriculture</td>
+                                            <td>3</td>
+                                            <td>Dr. A. Okafor</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>2</td>
+                                            <td><code>AGR 103</code></td>
+                                            <td>Principles of Crop Production</td>
+                                            <td>3</td>
+                                            <td>Prof. B. Adeyemi</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>3</td>
+                                            <td><code>SOS 101</code></td>
+                                            <td>Introductory Soil Science</td>
+                                            <td>2</td>
+                                            <td>Dr. C. Ibrahim</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>4</td>
+                                            <td><code>GST 101</code></td>
+                                            <td>Communication in English</td>
+                                            <td>2</td>
+                                            <td>Mr. D. Alabi</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>5</td>
+                                            <td><code>MTH 101</code></td>
+                                            <td>Elementary Mathematics I</td>
+                                            <td>3</td>
+                                            <td>Dr. E. Nwosu</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>6</td>
+                                            <td><code>CHM 101</code></td>
+                                            <td>General Chemistry I</td>
+                                            <td>3</td>
+                                            <td>Prof. F. Sule</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>7</td>
+                                            <td><code>BIO 101</code></td>
+                                            <td>General Biology I</td>
+                                            <td>3</td>
+                                            <td>Dr. G. Babatunde</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>8</td>
+                                            <td><code>GST 103</code></td>
+                                            <td>Nigerian People &amp; Culture</td>
+                                            <td>2</td>
+                                            <td>Dr. H. Eze</td>
+                                            <td><span class="status-badge badge-green">Registered</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="margin-top:16px;font-size:.88rem;color:var(--gray-500)">Total Units:
+                                <strong>21</strong></p>
+                        </div>
+                    </div>
+                </div><!-- /page-courses -->
+
+                <!-- ===== PAGE: RESULTS ===== -->
+                <div id="page-results" class="dash-page" style="display:none">
+                    <div class="welcome-banner" style="margin-bottom:24px">
+                        <div class="welcome-text">
+                            <h2>Academic Results 🏆</h2>
+                            <p>First semester results — 2024/2025 academic session</p>
+                        </div>
+                        <div class="welcome-badge">
+                            <div class="semester">Cumulative GPA</div>
+                            <div class="session" style="font-size:1.6rem">3.80</div>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Semester Results</h3><span class="badge">First Semester</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="students-table-wrap">
+                                <table class="students-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Course</th>
+                                            <th>Title</th>
+                                            <th>Units</th>
+                                            <th>Score</th>
+                                            <th>Grade</th>
+                                            <th>Points</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>AGR 101</code></td>
+                                            <td>Introduction to Agriculture</td>
+                                            <td>3</td>
+                                            <td>78</td>
+                                            <td><span class="status-badge badge-green">B</span></td>
+                                            <td>12.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>AGR 103</code></td>
+                                            <td>Principles of Crop Production</td>
+                                            <td>3</td>
+                                            <td>82</td>
+                                            <td><span class="status-badge badge-green">A</span></td>
+                                            <td>15.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>SOS 101</code></td>
+                                            <td>Introductory Soil Science</td>
+                                            <td>2</td>
+                                            <td>75</td>
+                                            <td><span class="status-badge badge-green">B</span></td>
+                                            <td>8.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>GST 101</code></td>
+                                            <td>Communication in English</td>
+                                            <td>2</td>
+                                            <td>88</td>
+                                            <td><span class="status-badge badge-green">A</span></td>
+                                            <td>10.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>MTH 101</code></td>
+                                            <td>Elementary Mathematics I</td>
+                                            <td>3</td>
+                                            <td>70</td>
+                                            <td><span class="status-badge badge-blue">B</span></td>
+                                            <td>12.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>CHM 101</code></td>
+                                            <td>General Chemistry I</td>
+                                            <td>3</td>
+                                            <td>91</td>
+                                            <td><span class="status-badge badge-green">A</span></td>
+                                            <td>15.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>BIO 101</code></td>
+                                            <td>General Biology I</td>
+                                            <td>3</td>
+                                            <td>84</td>
+                                            <td><span class="status-badge badge-green">A</span></td>
+                                            <td>15.0</td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>GST 103</code></td>
+                                            <td>Nigerian People &amp; Culture</td>
+                                            <td>2</td>
+                                            <td>77</td>
+                                            <td><span class="status-badge badge-green">B</span></td>
+                                            <td>8.0</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p style="margin-top:16px;font-size:.88rem;color:var(--gray-500)">Total Units:
+                                <strong>21</strong> · Total Points: <strong>95</strong> · GPA: <strong>3.80 /
+                                    5.0</strong> · Class: <strong>Second Class Upper</strong></p>
+                        </div>
+                    </div>
+                </div><!-- /page-results -->
+
+                <!-- ===== PAGE: FEES ===== -->
+                <div id="page-fees" class="dash-page" style="display:none">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Fee Payment History</h3><span class="badge"
+                                style="background:rgba(45,122,79,.1);color:var(--green-mid)">Cleared</span>
+                        </div>
+                        <div class="panel-body">
+                            <div class="students-table-wrap">
+                                <table class="students-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Description</th>
+                                            <th>Amount (₦)</th>
+                                            <th>Date</th>
+                                            <th>Reference</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Acceptance Fee</td>
+                                            <td>20,000</td>
+                                            <td>Jan 10, 2025</td>
+                                            <td>FUN/ACC/2025/001</td>
+                                            <td><span class="status-badge badge-green">Paid</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tuition Fee (1st Sem)</td>
+                                            <td>75,000</td>
+                                            <td>Jan 15, 2025</td>
+                                            <td>FUN/TUT/2025/042</td>
+                                            <td><span class="status-badge badge-green">Paid</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Exam Fee</td>
+                                            <td>8,000</td>
+                                            <td>Jan 15, 2025</td>
+                                            <td>FUN/EXM/2025/088</td>
+                                            <td><span class="status-badge badge-green">Paid</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Library Fee</td>
+                                            <td>5,000</td>
+                                            <td>Jan 16, 2025</td>
+                                            <td>FUN/LIB/2025/021</td>
+                                            <td><span class="status-badge badge-green">Paid</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Sports Dev. Fee</td>
+                                            <td>3,000</td>
+                                            <td>Jan 16, 2025</td>
+                                            <td>FUN/SPT/2025/015</td>
+                                            <td><span class="status-badge badge-green">Paid</span></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Tuition Fee (2nd Sem)</td>
+                                            <td>75,000</td>
+                                            <td>—</td>
+                                            <td>—</td>
+                                            <td><span class="status-badge badge-gold">Pending</span></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /page-fees -->
+
+                <!-- ===== PAGE: DOCUMENTS ===== -->
+                <div id="page-documents" class="dash-page" style="display:none">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Official Documents</h3>
+                        </div>
+                        <div class="panel-body">
+                            <div class="cards-grid">
+                                <div class="stat-card">
+                                    <div class="stat-card-icon" style="background:rgba(45,122,79,.12)">📜</div>
+                                    <div class="card-val" style="font-size:1rem;margin-bottom:8px">Admission Letter
+                                    </div>
+                                    <div class="card-lbl">Available for download</div>
+                                    <button onclick="alert('Document download would work with a backend.')"
+                                        style="margin-top:12px;padding:8px 16px;background:var(--green-mid);color:white;border:none;border-radius:8px;font-size:.82rem;cursor:pointer">⬇
+                                        Download</button>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-card-icon" style="background:rgba(49,130,206,.12)">🪪</div>
+                                    <div class="card-val" style="font-size:1rem;margin-bottom:8px">Student ID Card</div>
+                                    <div class="card-lbl">Processing — 3–5 working days</div>
+                                    <button disabled
+                                        style="margin-top:12px;padding:8px 16px;background:var(--gray-300);color:white;border:none;border-radius:8px;font-size:.82rem;cursor:not-allowed">Processing…</button>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-card-icon" style="background:rgba(200,168,75,.12)">📋</div>
+                                    <div class="card-val" style="font-size:1rem;margin-bottom:8px">Course Reg. Form
+                                    </div>
+                                    <div class="card-lbl">2024/2025 — 1st Semester</div>
+                                    <button onclick="alert('Document download would work with a backend.')"
+                                        style="margin-top:12px;padding:8px 16px;background:var(--green-mid);color:white;border:none;border-radius:8px;font-size:.82rem;cursor:pointer">⬇
+                                        Download</button>
+                                </div>
+                                <div class="stat-card">
+                                    <div class="stat-card-icon" style="background:rgba(237,137,54,.12)">📊</div>
+                                    <div class="card-val" style="font-size:1rem;margin-bottom:8px">Semester Transcript
+                                    </div>
+                                    <div class="card-lbl">Available after exam clearance</div>
+                                    <button disabled
+                                        style="margin-top:12px;padding:8px 16px;background:var(--gray-300);color:white;border:none;border-radius:8px;font-size:.82rem;cursor:not-allowed">Locked</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- /page-documents -->
+
+            </div><!-- /dash-content -->
+        </main><!-- /dash-main -->
+    </div><!-- /dash-layout -->
+
+    <script src="js/dashboard.js"></script>
+    <script>
+        // Extra: also populate profile page fields from dashboard.js data
+        document.addEventListener('DOMContentLoaded', () => {
+            const u = JSON.parse(localStorage.getItem('funato_current_user'));
+            if (!u) return;
+            const fullName = `${u.firstName} ${u.lastName}`;
+            const init = (u.firstName[0] + u.lastName[0]).toUpperCase();
+
+            // Big avatar on profile page
+            const bigAvt = document.getElementById('bigAvatar');
+            if (bigAvt) bigAvt.textContent = init;
+
+            // Profile page fields
+            const map = {
+                pFullName: fullName,
+                pEmail: u.email,
+                pPhone: u.phone || 'Not provided',
+                pDept: u.department,
+                pMatric: u.matric || 'Pending'
+            };
+            Object.entries(map).forEach(([id, val]) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
+            });
+
+            // Override the dash-page visibility logic so only one shows at a time
+            const pages = document.querySelectorAll('.dash-page');
+            pages.forEach(p => p.style.display = 'none');
+            const overview = document.getElementById('page-overview');
+            if (overview) overview.style.display = 'block';
+
+            // Patch sidebar nav to toggle display instead of class
+            document.querySelectorAll('.sidebar-nav a[data-page]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    pages.forEach(p => p.style.display = 'none');
+                    const target = document.getElementById(`page-${link.dataset.page}`);
+                    if (target) target.style.display = 'block';
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

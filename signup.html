@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Apply – FUNATO Student Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/auth.css" />
+</head>
+
+<body>
+
+    <!-- Top nav strip -->
+    <nav class="auth-nav">
+        <div class="logo-wrap">
+            <div class="emblem">FU</div>
+            <span class="logo-name">FUNATO Portal</span>
+        </div>
+        <div>
+            <a href="index.html">← Back to Home</a>
+            <a href="login.html">Sign In</a>
+        </div>
+    </nav>
+
+    <!-- Auth card -->
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-logo-icon">FU</div>
+            <h1>Create Account</h1>
+            <p>Join FUNATO's Student Information Portal</p>
+            <p class="auth-note">Sign up with your own email and manage your personal student dashboard.</p>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert" id="formAlert" role="alert"></div>
+
+        <form class="auth-form" id="signupForm" novalidate>
+
+            <!-- Name row -->
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="firstName">First Name *</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="firstName" placeholder="e.g. Adebayo" required
+                            autocomplete="given-name" />
+                    </div>
+                    <span class="form-error">First name is required</span>
+                </div>
+                <div class="form-group">
+                    <label for="lastName">Last Name *</label>
+                    <div class="input-wrap">
+                        <span class="input-icon">👤</span>
+                        <input type="text" id="lastName" placeholder="e.g. Okafor" required
+                            autocomplete="family-name" />
+                    </div>
+                    <span class="form-error">Last name is required</span>
+                </div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <div class="input-wrap">
+                    <span class="input-icon">✉️</span>
+                    <input type="email" id="email" placeholder="you@email.com" required autocomplete="email" />
+                </div>
+                <span class="form-error">Enter a valid email address</span>
+            </div>
+
+            <!-- Phone -->
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <div class="input-wrap">
+                    <span class="input-icon">📞</span>
+                    <input type="tel" id="phone" placeholder="+234 803 000 0000" autocomplete="tel" />
+                </div>
+                <span class="form-error">Enter a valid phone number</span>
+            </div>
+
+            <!-- Department -->
+            <div class="form-group">
+                <label for="department">Department *</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🏛️</span>
+                    <select id="department" required>
+                        <option value="">-- Select your department --</option>
+                        <optgroup label="Faculty of Agriculture">
+                            <option>Agriculture</option>
+                            <option>Soil Science</option>
+                            <option>Food Science</option>
+                        </optgroup>
+                        <optgroup label="Faculty of Computing & IT">
+                            <option>Computer Science</option>
+                            <option>Information Technology</option>
+                            <option>Cyber Security</option>
+                        </optgroup>
+                        <optgroup label="Faculty of Engineering">
+                            <option>Agricultural Engineering</option>
+                        </optgroup>
+                        <optgroup label="Faculty of Natural Resources">
+                            <option>Forestry</option>
+                            <option>Environmental Management</option>
+                        </optgroup>
+                        <optgroup label="Faculty of Animal Science">
+                            <option>Animal Science</option>
+                        </optgroup>
+                        <optgroup label="Faculty of Social & Mgt Sciences">
+                            <option>Economics</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <span class="form-error">Please select a department</span>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password *</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="password" placeholder="Min. 6 characters" required
+                        autocomplete="new-password" />
+                    <button type="button" class="toggle-pw" aria-label="Toggle password visibility">👁️</button>
+                </div>
+                <!-- Strength meter -->
+                <div class="pw-strength">
+                    <div class="strength-bar">
+                        <div class="strength-fill"></div>
+                    </div>
+                    <p class="strength-text">Enter a password</p>
+                </div>
+                <span class="form-error">Password must be at least 6 characters</span>
+            </div>
+
+            <!-- Confirm password -->
+            <div class="form-group">
+                <label for="confirmPassword">Confirm Password *</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="confirmPassword" placeholder="Repeat your password" required
+                        autocomplete="new-password" />
+                    <button type="button" class="toggle-pw" aria-label="Toggle confirm password visibility">👁️</button>
+                </div>
+                <span class="form-error">Passwords do not match</span>
+            </div>
+
+            <!-- Terms -->
+            <label class="form-check">
+                <input type="checkbox" id="terms" />
+                I agree to FUNATO's <a href="#">Terms &amp; Conditions</a> and <a href="#">Privacy Policy</a>
+            </label>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit">Create Student Account</button>
+
+            <div class="auth-divider">already have an account?</div>
+            <p class="auth-footer">
+                <a href="login.html">Sign in to your account →</a>
+            </p>
+
+        </form>
+    </div>
+
+    <div class="admin-link-bar">
+        Admin? <a href="admin-login.html">Admin Login →</a>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

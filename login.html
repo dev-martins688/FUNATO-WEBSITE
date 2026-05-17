@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In – FUNATO Student Portal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/auth.css" />
+</head>
+
+<body>
+
+    <!-- Top nav strip -->
+    <nav class="auth-nav">
+        <div class="logo-wrap">
+            <div class="emblem">FU</div>
+            <span class="logo-name">FUNATO Portal</span>
+        </div>
+        <div>
+            <a href="index.html">← Back to Home</a>
+            <a href="signup.html">Create Account</a>
+        </div>
+    </nav>
+
+    <!-- Auth card -->
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-logo-icon">FU</div>
+            <h1>Welcome Back</h1>
+            <p>Sign in to your FUNATO Student Portal</p>
+            <p class="auth-note">Use your email to login. For OYEKUNLE PROGRESS PETER, use progressoyekunle939@gmail.com; other students can register a new account.</p>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert" id="loginAlert" role="alert"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="loginEmail">Email Address</label>
+                <div class="input-wrap">
+                    <span class="input-icon">✉️</span>
+                    <input type="email" id="loginEmail" placeholder="progressoyekunle939@gmail.com" required
+                        autocomplete="email" />
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="loginPassword">Password</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="loginPassword" placeholder="Enter your password" required
+                        autocomplete="current-password" />
+                    <button type="button" class="toggle-pw" aria-label="Toggle password visibility">👁️</button>
+                </div>
+            </div>
+
+            <!-- Remember me & forgot -->
+            <div style="display:flex;align-items:center;justify-content:space-between;font-size:.85rem;">
+                <label class="form-check" style="margin:0">
+                    <input type="checkbox" id="rememberMe" />
+                    Remember me
+                </label>
+                <a href="#" style="color:var(--green-mid);font-weight:600">Forgot password?</a>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit">Sign In</button>
+
+            <div class="auth-divider">don't have an account?</div>
+            <p class="auth-footer">
+                <a href="signup.html">Apply / Create a new account →</a>
+            </p>
+
+        </form>
+    </div>
+
+    <div class="admin-link-bar">
+        Staff / Admin? <a href="admin-login.html">Admin Login →</a>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>

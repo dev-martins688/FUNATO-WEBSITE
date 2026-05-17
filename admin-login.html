@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login – FUNATO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="css/auth.css" />
+    <style>
+        /* Extra style: admin login has a darker, more official look */
+        body {
+            background:
+                linear-gradient(160deg, rgba(5, 15, 8, .95) 0%, rgba(13, 31, 18, .9) 100%),
+                url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=1200&q=70') center/cover no-repeat fixed;
+        }  
+
+        .auth-logo-icon {
+            background: linear-gradient(135deg, #0d1f12, #1a4d2e);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #0d1f12, #1a4d2e);
+        }
+
+        .auth-header h1 {
+            color: #111c14;
+        }
+
+        /* Admin hint box */
+        .admin-hint {
+            background: rgba(200, 168, 75, .08);
+            border: 1px solid rgba(200, 168, 75, .25);
+            border-radius: 10px;
+            padding: 12px 16px;
+            font-size: .82rem;
+            color: #7a6a2a;
+            text-align: center;
+            margin-bottom: 4px;
+        }
+
+        .admin-hint strong {
+            color: #c8a84b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top nav -->
+    <nav class="auth-nav">
+        <div class="logo-wrap">
+            <div class="emblem">FU</div>
+            <span class="logo-name">FUNATO Admin</span>
+        </div>
+        <div>
+            <a href="index.html">← Back to Website</a>
+            <a href="login.html">Student Login</a>
+        </div>
+    </nav>
+
+    <!-- Admin login card -->
+    <div class="auth-card">
+
+        <div class="auth-header">
+            <div class="auth-logo-icon">⚙️</div>
+            <h1>Admin Access</h1>
+            <p>FUNATO Management Portal — Authorised Personnel Only</p>
+        </div>
+
+        <!-- Alert -->
+        <div class="alert" id="adminAlert" role="alert"></div>
+
+        <form class="auth-form" id="adminLoginForm" novalidate>
+
+            <!-- Username -->
+            <div class="form-group">
+                <label for="adminUsername">Admin Username</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🛡️</span>
+                    <input type="text" id="adminUsername" placeholder="Enter username" required
+                        autocomplete="username" />
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="adminPassword">Admin Password</label>
+                <div class="input-wrap">
+                    <span class="input-icon">🔐</span>
+                    <input type="password" id="adminPassword" placeholder="Enter admin password" required
+                        autocomplete="current-password" />
+                    <button type="button" class="toggle-pw" aria-label="Toggle password visibility">👁️</button>
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit">Admin Sign In</button>
+
+            <p class="auth-footer" style="margin-top:16px">
+                <a href="index.html">← Return to FUNATO Website</a>
+            </p>
+
+        </form>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
